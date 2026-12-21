@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Final Drill — CSS 331</title>
+</head>
+<body>
+<textarea id="questions" hidden>
+1.	What does the physical frame number in a present page-table entry identify?
+2.	Which Java method starts a new thread of execution?
+3.	Describe how the empty-slot and full-slot semaphore counts change after one producer adds an item to an empty buffer of capacity three and one consumer then removes it.
+4.	What does close() release for the calling process?
+5.	What does a successful fork() return to the child process?
+6.	Draw the resource-allocation graph for two threads in which A holds lock X while requesting Y and B holds lock Y while requesting X.
+7.	What physical movement causes seek time in an HDD?
+8.	Explain how segmentation can allocate memory for a heap and a stack without allocating the unused virtual gap between them.
+9.	Why does giving each thread its own mutex fail to protect one shared counter?
+10.	What is the difference between signaling one condition-variable waiter and broadcasting to all waiters?
+11.	Where does a direct block pointer in an inode lead?
+12.	Compare prevention, avoidance, and detection using a system that must decide when to give resources to waiting processes.
+13.	What does a single indirect block contain in the block-pointer model?
+14.	Draw the First Come, First Served schedule for jobs A, B, and C arriving at 0, 1, and 2 ms with CPU bursts of 6, 2, and 1 ms, respectively, and calculate their average turnaround time.
+15.	What kind of address does a program normally generate when it reads memory?
+16.	How many data blocks are needed for a 9000-byte file when blocks are 4 KiB and the file has no holes?
+17.	What is the usual purpose of file descriptor 0?
+18.	Which state does a blocked process normally enter when the event it needs is complete?
+19.	What happens to concurrency when one lock protects all operations on many unrelated objects?
+20.	Explain the roles of the CPU, the DMA engine, and the completion interrupt when data moves from a device into RAM.
+21.	How can two threads make concurrent progress on a machine with one CPU core?
+22.	Display the first three and last two lines of the existing file report.txt.
+23.	Show the inode number, link count, owner, group, and permissions of the existing file report.txt.
+24.	What does the dirty bit record about a page?
+25.	Which part of the operating system runs with kernel privileges?
+26.	Why can two processes safely use the same virtual address for different private objects?
+27.	What absolute path does ../notes.txt refer to when the current directory is /home/student/lab?
+28.	Which OS responsibility is involved when two applications compete for the same printer?
+29.	How can a device tell the CPU that an I/O request has finished without repeated status checks?
+30.	Which path type starts at the root directory?
+31.	What is the convoy effect when a long job runs before many short jobs under First Come, First Served?
+32.	What is a race condition in shared-memory code?
+33.	What does the many-to-one thread model map many user-level threads onto?
+34.	Compare the work an HDD and an SSD do when they read many small blocks from widely separated locations.
+35.	Explain how a multilevel page table handles an address space in which only the program and a small stack are mapped.
+36.	Explain how a counting semaphore manages access to three identical printers when four workers ask for one at the same time.
+37.	Create a hard link named report_hard.txt to the existing report.txt in your current directory and show the inode numbers of both names.
+38.	What is the difference between a program on disk and a process?
+39.	What information does a directory entry connect to a filename in a Unix-like file system?
+40.	What happens to the PID after a successful exec()?
+41.	What does the virtual page number select in a single-level page table?
+42.	How does the one-to-one model let two user threads run on two cores?
+43.	What happens in the base-and-bounds model when the virtual address and the bounds value are both 300?
+44.	Which condition is removed when threads must get all needed resources before holding any of them?
+45.	Start a 300-second sleep job in the background and display its PID using the shell's job list.
+46.	Explain why a TLB miss can occur even though the page is already in RAM.
+47.	Which page does First In, First Out evict when all frames are full?
+48.	What does a condition variable let a thread wait for?
+49.	Which job does First Come, First Served select from the ready queue?
+50.	What does an interrupt handler do when it receives a device completion notification?
+51.	What does the Translation Lookaside Buffer cache?
+52.	Determine the result of translating virtual addresses 0, 299, and 300 with base 5000 and bounds 300.
+53.	Which state describes a process that can run as soon as it gets the CPU?
+54.	Why can busy waiting be especially wasteful if the lock holder cannot run on the same core?
+55.	Describe a way to recover from a detected two-process deadlock and explain what may happen to the work of a process chosen for recovery.
+56.	Display the status of your current shell using its PID and name the output fields for PID, parent PID, and process state.
+57.	When must a producer wait in a bounded-buffer system?
+58.	What must happen to the lock before a condition-variable wait returns to its caller?
+59.	What does the initial value of a counting semaphore represent when it controls access to identical resources?
+60.	What does an allocation edge from a resource to a process mean?
+61.	Copy the existing file notes.txt to a new file named notes-copy.txt in your current directory and show that both names exist.
+62.	What does it mean when two filenames in different directories on the same file system refer to the same inode?
+63.	Which bit indicates that a mapped page is currently in RAM in the lecture model that uses separate valid and present bits?
+64.	Which ready queue does MLFQ choose first when multiple priority queues have jobs?
+65.	What does a file's inode store to help the file system locate its contents?
+66.	Trace the actions of a consumer that finds an empty buffer, waits, and then wakes after a producer adds an item.
+67.	Explain why a consumer can find an empty buffer after waking if another consumer gets the lock first.
+68.	What trade-off can arise when a program uses several smaller locks for separate parts of a shared structure?
+69.	How does ownership of a mutex differ from use of a semaphore for signaling?
+70.	When must a consumer wait in a bounded-buffer system?
+71.	Two threads both read a shared counter at 10 before either writes back its own increment by one, so what value is left after both writes?
+72.	What kind of fragmentation leaves unused bytes inside the last allocated page?
+73.	What can happen to a process that tries to access an address outside its valid address space?
+74.	Which interface lets an application ask the kernel to open a file?
+75.	Calculate effective access time for a system with a 1 ns TLB lookup, a 100 ns memory access, and a 90 percent hit rate when a hit needs one memory access and a miss needs two.
+76.	What information does a symbolic link store to identify its target?
+77.	How many offset bits are needed for a page size of 4 KiB?
+78.	How can a cache reduce device reads during a file lookup?
+79.	What is the main idea of deadlock avoidance?
+80.	Which access pattern usually reduces head movement on a traditional HDD?
+81.	What is the purpose of buffering when a producer and a device run at different speeds?
+82.	Calculate the IOPS and throughput in KiB per second for a device that completes 200 requests of 4 KiB each in 2 seconds.
+83.	Explain how a bitmap and a free list track available blocks and why one can make it easier to find consecutive free blocks.
+84.	What is a block in a file system?
+85.	What does a spinlock do while another thread holds it?
+86.	Which scheduling metric measures the time from arrival to the first CPU run?
+87.	What does execute permission on a directory allow you to do if the other required permissions are in place?
+88.	What copies the data during programmed I/O in the lecture model?
+89.	Explain how a filename, an inode number, and a file descriptor refer to a file at different stages of opening and using it.
+90.	Which process API call lets a parent collect a child's exit status?
+91.	What OS concept lets many programs share the same physical CPU?
+92.	What overhead grows when a Round Robin scheduler uses a very short quantum?
+93.	Which state describes a process that cannot continue until a requested I/O operation finishes?
+94.	What happens to the associated lock while a thread is blocked in a condition-variable wait?
+95.	What is the role of a device controller?
+96.	Why does an SSD usually have lower random-read latency than an HDD?
+97.	Why can a server use another ready thread while one thread waits for I/O?
+98.	Why can consecutive virtual pages occupy nonconsecutive physical frames?
+99.	What does a directory's data block contain in the simple inode-based file system?
+100.	What kind of fragmentation occurs when free memory is split into gaps too small for a requested segment?
+101.	Compare polling and interrupts when the CPU waits for a device that takes a long time to finish.
+102.	What is the physical address when the base is 4000, the bound is 600, and the virtual address is 250?
+103.	What usually happens to the open file descriptors when a process starts a second thread?
+104.	Describe the roles of storage, RAM, and the CPU when a program starts.
+105.	Why can short interactive jobs often stay at high priority in MLFQ?
+106.	Which necessary condition for deadlock means a resource can be held by only one thread at a time?
+107.	Which part of a virtual address stays the same after paging translation?
+108.	What is thrashing in virtual memory?
+109.	Display a process list with columns for PID, PPID, state, and command name.
+110.	What is the turnaround time for a job that arrives at time 3 and finishes at time 14?
+111.	Describe how copy-on-write saves memory when a child process runs exec() soon after fork().
+112.	What does an inode bitmap track?
+113.	Create a directory named os-review in your current directory, enter it, and display its absolute path.
+114.	What causes initially shared pages to be copied in copy-on-write after fork()?
+115.	Describe the allocation and metadata changes when an append grows a file beyond its last allocated data block.
+116.	What does storage throughput measure?
+117.	What kind of access can race with an unlocked write to the same shared value?
+118.	Which kind of memory normally loses its contents when the power goes off?
+119.	What permissions does the group have on a regular file with mode 640?
+120.	What does the scheduling policy decide when several processes are ready?
+121.	What does a request edge from a process to a resource mean?
+122.	How many bytes are unused in the last data block of a 5000-byte file when blocks are 4 KiB?
+123.	What does the file offset record for an open file?
+124.	Describe when a spinlock can make sense and why a blocking mutex can be better for a long wait.
+125.	What does a timer interrupt allow the OS to do during time sharing?
+126.	How many virtual page number bits are there for a 16-bit virtual address and 1 KiB pages?
+127.	Which four conditions must all be possible for a deadlock to occur?
+128.	What is a frame in physical memory?
+129.	Why can a user program not set its own base and bounds registers directly?
+130.	What happens to a faulting instruction after the OS makes the requested page available?
+131.	Compare what happens to a copy, a hard link, and a symbolic link when the original pathname is removed and stays absent.
+132.	What does the base register hold in the simple base-and-bounds model?
+133.	Rename the existing file draft.txt to final.txt in your current directory, then remove the disposable file draft-copy.txt and verify both changes.
+134.	What does swap space hold in the lecture's virtual memory model?
+135.	Explain how a context switch lets a preempted process continue from where it stopped.
+136.	Which process API call creates a child process?
+137.	Which state does a running process normally enter when the scheduler takes away the CPU and the process can still run?
+138.	Create an empty hidden file called .labinfo in your current directory and display a listing that includes hidden entries.
+139.	Which location is used to resolve a relative path?
+140.	Why does an OS use a device driver?
+141.	Compare the number of page faults under FIFO and LRU for the sequence A, B, A, C, A, B, C with two initially empty frames.
+142.	Which hardware unit translates virtual addresses into physical addresses?
+143.	What does it mean for an update to be atomic?
+144.	What is the purpose of a mutex?
+145.	What mechanism can transfer a block between a device and RAM with little CPU involvement during the transfer?
+146.	What initial semaphore value lets a worker wait until another thread posts a completion signal?
+147.	Which necessary condition means a thread holds one resource while waiting for another?
+148.	Explain why a producer in a semaphore-based buffer must avoid holding the buffer mutex while waiting for an empty slot.
+149.	What does the offset identify once a virtual address selects a segment?
+150.	What is stored in the inode table?
+151.	What does the double dot mean as a path component?
+152.	Draw the Shortest Time to Completion First schedule for job A arriving at time 0 with 8 ms of work and job B arriving at time 2 with 3 ms of work.
+153.	Which Java method waits for another thread to finish?
+154.	How does a thread's indefinite wait due to unfair scheduling differ from a deadlock among resource holders?
+155.	What happens to a condition-variable signal if no thread is waiting at the time?
+156.	Translate virtual address 5400 into a physical address using 1 KiB pages and a mapping from virtual page 5 to physical frame 12, showing how you find the offset.
+157.	What information can the OS read from a device's status register?
+158.	What happens to a permit that is posted when no thread is waiting on the semaphore?
+159.	Describe the usual purpose of the code, static data, heap, and stack regions.
+160.	What does a data-block bitmap track?
+161.	Which necessary condition means a held resource cannot simply be taken away from its holder?
+162.	What does a free list contain in free-space management?
+163.	Display the virtual memory map of your current shell using its PID and state which permission marks an executable mapping.
+164.	How many I/O operations per second does a device complete if it finishes 600 requests in 2 seconds?
+165.	Explain why a user-mode program makes a system call when it needs the kernel to perform a privileged operation.
+166.	What does a semaphore post operation do?
+167.	Which page does Least Recently Used evict when all frames are full?
+168.	Which memory protection state must change when the OS switches between processes in a base-and-bounds system?
+169.	Find all regular files ending in .txt under your current directory.
+170.	What usually happens in MLFQ after a job uses its full CPU allotment at its current priority?
+171.	What does it mean for two tasks to run concurrently?
+172.	What is the usual purpose of file descriptor 1?
+173.	What does the reference bit record about a page?
+174.	Given a foreground sleep job in your terminal, suspend it, check its job state, and resume it in the background.
+175.	Create a symbolic link named report_soft.txt to the existing report.txt in your current directory using a relative target and display the stored target.
+176.	Which CPU mode allows the kernel to perform privileged operations?
+177.	What event transfers control to the OS when a process refers to a valid page that is missing from RAM?
+178.	Append the line “Backup verified” to the existing file report.txt, which ends with a newline, and display its updated contents.
+179.	Where are the bytes of a regular file stored in the simple inode-based model?
+180.	Show the number of lines, words, and bytes in the existing file report.txt.
+181.	Which inode fields typically change when a write grows a file and allocates a new data block?
+182.	What does storage latency measure for one request?
+183.	Use the Optimal policy on the reference sequence A, B, C, A, B, C with two initially empty frames and show the frame contents after every reference.
+184.	What does a cycle show in a resource-allocation graph when each resource type has just one instance?
+185.	Search the existing documents directory and its subdirectories for lines containing error, ignoring letter case and showing the matching line numbers.
+186.	Why is a program's code region often readable and executable but protected from writes?
+187.	Which scheduling metric measures the time from arrival to completion?
+188.	What is one way a system can break a deadlock after it detects it?
+189.	Which file operation copies bytes from an open file into a program's buffer?
+190.	What does the storage device's logical block interface let the OS request?
+191.	What initial semaphore value limits access to a pool of three identical resources?
+192.	What is a critical section?
+193.	What problem can a periodic MLFQ priority boost reduce?
+194.	What does mutual exclusion guarantee for a protected critical section?
+195.	Explain how a page fault for a valid page can have a different result from a fault on an invalid address.
+196.	How does a Unix-like OS represent the contents of a regular file to an application?
+197.	What is a process's address space?
+198.	Explain where workers should acquire and release a shared mutex when each worker reads and removes the first item from the same queue.
+199.	Use a text editor to show how virtualization, concurrency, and persistence appear in one application.
+200.	What OS concept explains why a saved file is available after a normal reboot?
+201.	Copy the existing documents directory and all of its contents to a new directory named documents_snapshot inside the existing backup directory.
+202.	Compare the state that two threads in one process share with the execution state they keep separately.
+203.	What is one example of file metadata?
+204.	What is the main idea of deadlock prevention?
+205.	Find the PID of your own background sleep job, send it the default termination signal, and check that the PID is no longer listed.
+206.	Which change can help reduce thrashing when too many memory-intensive processes run together?
+207.	What information does a superblock store in the simple file system from the lecture?
+208.	What is the main role of an operating system?
+209.	What can limit the speedup of adding threads to an application?
+210.	What does the OS save before it switches the CPU away from a running process?
+211.	What is a thread within a process?
+212.	What does a thread normally do when it tries to acquire a blocking mutex that another thread holds?
+213.	Explain how MLFQ uses CPU allotments and priority boosts to handle a mix of interactive and CPU-bound jobs.
+214.	Describe how two threads can be concurrent on one core and parallel on two cores.
+215.	Which term describes the set of pages a process uses actively during a recent period?
+216.	What does temporal locality suggest about a page that the process just used?
+217.	How many data blocks can an inode reach with four direct pointers and one single indirect block that holds 128 addresses?
+218.	What value identifies a particular running process in Linux?
+219.	Why should a thread hold the associated mutex when checking a condition-variable predicate?
+220.	What does it mean for two tasks to run in parallel?
+221.	Explain how the four necessary conditions appear when two threads each hold one lock and wait for the other thread's lock.
+222.	How can a process keep reading a file after the last directory entry for it has been removed?
+223.	Why does the simple base-and-bounds scheme need one contiguous physical region per process?
+224.	What causes rotational delay in an HDD?
+225.	What does the bounds register represent when valid virtual addresses range from zero to bounds minus one?
+226.	Which page does Optimal evict when all frames are full?
+227.	Calculate the response time of each job under Round Robin with a 2 ms quantum when A, B, and C enter the ready queue in that order at time 0 and need 5, 2, and 4 ms of CPU time.
+228.	What may an avoidance algorithm do if granting an available resource would leave an unsafe state?
+229.	What is a child process called after it exits but before its parent collects its exit status?
+230.	What happens to the hard-link count when unlink() removes one of two names for the same file?
+231.	Why should a thread recheck the predicate after it wakes up?
+232.	Where does Round Robin put a process that uses its full quantum and still has work left?
+233.	Explain how an inode and a single indirect block can give a file access to more data blocks than its direct pointers alone.
+234.	Which process API call replaces the current program image?
+235.	Which process memory region is shared by threads that access the same dynamically allocated objects?
+236.	Which OS responsibility keeps one application from writing directly into another application's private memory?
+237.	Use numeric permissions to give the owner read and write access to the existing file report.txt, the group read-only access, and others no access, then verify the mode.
+238.	Which page will LRU evict if A was last used at time 6, B at time 2, C at time 8, and D at time 5?
+239.	What does it mean when a scheduler preempts a process?
+240.	Which OS abstraction gives an application a named way to store bytes?
+241.	What is a deadlock?
+242.	What CPU mode normally runs the code of a text editor?
+243.	What is the name of the record the OS uses to store a process's management information?
+244.	What is the usual purpose of file descriptor 2?
+245.	What does the time quantum limit in Round Robin?
+246.	Show the memory map of your current shell and identify the address ranges and permissions for its heap and stack.
+247.	Explain how fork(), exec(), and wait() work together when a shell launches a foreground command.
+248.	What is a CPU burst?
+249.	Where does the system look for a translation after a TLB miss?
+250.	What happens when a finite output buffer fills while a producer continues to supply data?
+251.	What can happen to waiting threads if a thread exits its critical section without releasing the lock?
+252.	Which free-space structure gives each block one bit and can be scanned for a run of free blocks?
+253.	Which memory scheme gives code, heap, and stack separate base and bounds values?
+254.	What does open() return when it successfully opens a file?
+255.	Explain how a buffer absorbs a short burst of output and what happens if the producer keeps running faster than the device.
+256.	Describe what the main and worker threads can do between a Java call to start() and a later call to join().
+257.	Create os_lab12 inside your home directory, enter it using an absolute path, and create the subdirectories documents and backup.
+258.	Explain what mode 750 allows the owner, group, and others to do in a directory with no other access restrictions.
+259.	Create notes.txt in your current directory, write the line Final review to it, and display the file's contents.
+260.	Explain how the same mutex can prevent lost updates when two threads increment one counter.
+261.	What is a safe state when considering future resource requests?
+262.	Which memory area normally gives each thread its own function-call frames?
+263.	Why may an evicted dirty page need to be written to storage?
+264.	Why might the OS need to choose a victim page when handling a page fault?
+265.	Draw the non-preemptive Shortest Job First schedule for jobs A, B, and C that all arrive at time 0 with CPU bursts of 7, 3, and 5 ms, respectively, and calculate their average turnaround time.
+266.	Which job does non-preemptive Shortest Job First choose among jobs that are ready?
+267.	How large is a page table with 256 entries of 4 bytes each?
+268.	What does the OS send through a device's command register?
+269.	How does MLFQ normally schedule jobs at the same priority level?
+270.	What does a successful fork() return to the parent process?
+271.	Why does a bounded buffer usually need a mutex even when semaphores count its empty and full slots?
+272.	Which scheme lets one process use different permissions for its code and heap in the lecture's segment model?
+273.	When does demand paging bring a valid page into RAM?
+274.	What is a page in a paged virtual address space?
+275.	What is lock contention?
+276.	Show an order of read, add, and write steps in which two threads each increment a shared counter that starts at zero but leave it at one.
+277.	What are the two parts of a virtual address in a simple paging system?
+278.	Trace the state changes of a process that starts running, waits for keyboard input, receives the input, and later finishes.
+279.	Explain how two processes can use virtual address 100 while reading different locations in physical memory.
+280.	Which quantity does Shortest Time to Completion First compare across available jobs?
+281.	Which file operation moves the current offset without reading or writing file data?
+282.	Which file block number contains byte offset 2200 when blocks are 1024 bytes and block numbering begins at zero?
+283.	Which deadlock condition does a consistent global lock order remove?
+284.	What happens when a thread waits on a semaphore with no permit available?
+285.	Explain how the OS can use a page's reference and dirty bits when deciding which page to evict.
+286.	How does a multilevel page table save space for an address space with large unused regions?
+287.	Which table does a process use to look up its file descriptors?
+288.	How many page faults occur for the reference sequence A, B, A, C with two initially empty frames using FIFO?
+289.	Trace how the OS handles a reference to a valid file-backed page that is missing from RAM when no free frame is available.
+290.	Describe how to use open(), lseek(), read(), and close() to read bytes from a chosen offset in a file.
+291.	Why may protecting only the write step of a shared increment still allow a lost update?
+292.	Calculate the size in KiB of a full single-level page table for a 24-bit virtual address space, 4 KiB pages, and 4-byte entries.
+293.	What is the main idea of deadlock detection?
+294.	What is polling in device I/O?
+295.	Trace how the file system follows directory entries from the root to find the inode for /docs/report.txt.
+296.	What does a process's PPID identify?
+297.	Explain why a file's contents can remain accessible through an open file descriptor after its last name has been removed.
+298.	Which scheduling metric counts the time a process spends waiting in the ready queue?
+299.	What does a semaphore wait operation do when a permit is available?
+300.	Explain how a semaphore initialized to zero can make one thread wait until another thread finishes setup.
+</textarea>
+<textarea id="answers" hidden>
+278|Running → blocked waiting for input → ready when input completes → running when scheduled → terminated on exit.
+279|Each process has its own page table mapping the same virtual address to potentially different physical frames.
+280|The smallest estimated remaining CPU burst time.
+281|lseek() changes the file offset without reading or writing.
+282|Block 2: floor(2200 / 1024) = 2, with offset 152 in that block.
+283|Circular wait: a consistent total order prevents a cycle of lock requests.
+284|The thread blocks in the semaphore's wait queue until a permit is posted, then it can proceed.
+285|Prefer a page not recently referenced; a dirty victim must be written back, whereas a clean page can be discarded.
+286|It allocates lower-level tables only for populated ranges, leaving unused regions without their own page-table pages.
+287|The process's file descriptor table maps descriptor numbers to open-file descriptions.
+288|Three faults: A and B fill the two frames, A hits, then C replaces A under FIFO.
+289|Trap on the page fault; choose a victim, write it back if dirty, load the requested file page, update the page table/TLB, then restart the instruction.
+290|Open the file, lseek(fd, offset, SEEK_SET), read(fd, buffer, length), then close(fd); check each return value.
+291|Both threads can read the same old value before either writes. Lock the entire read-modify-write, not just the write.
+292|16 KiB: 2^24 / 2^12 = 4096 entries; 4096 × 4 bytes = 16384 bytes.
+293|Allow allocation, inspect resource ownership and requests for deadlock, then recover, e.g. by aborting or rolling back a process.
+294|The CPU repeatedly checks a device's status register until the device is ready or done.
+295|Read the root directory entry for docs to find its inode; read that directory and look up report.txt to find its inode.
+296|The process ID of its parent process.
+297|Removing the last name unlinks the inode, but an open-file reference keeps it and its data alive until the last open reference closes.
+298|Waiting time: time spent in the ready queue.
+299|It atomically decrements the count and continues without blocking.
+300|The waiter calls wait() and blocks at zero; after setup the other thread posts/signal()s, waking it.
+259|Use: printf 'Final review\n' > notes.txt; cat notes.txt
+260|Both threads lock the same mutex around the entire read-modify-write, so only one updates the counter at a time.
+261|A state in which some ordering exists that lets each process obtain its maximum remaining demand and finish.
+262|Its own thread stack.
+263|The page has been modified in RAM, so the backing copy must be updated to preserve the changes.
+264|No free frame is available, so a resident page must be evicted to make room.
+265|SJF: B 0–3, C 3–8, A 8–15. Turnarounds are 3, 8, 15 ms; average = 26/3 ≈ 8.67 ms.
+266|The ready job with the shortest next CPU burst.
+267|256 × 4 = 1024 bytes, or 1 KiB.
+268|An operation code or command telling the device what action to perform.
+269|Typically round-robin with a time quantum among jobs at the same priority.
+270|The child's positive process ID.
+271|The semaphores count capacity and items; a mutex also protects shared buffer state and indices from concurrent updates.
+272|Segmentation, with separate protection bits for each segment.
+273|On first reference when it is absent, via a page fault.
+274|A fixed-size contiguous unit of the virtual address space.
+275|Multiple threads competing for the same lock, causing some to wait.
+276|T1 reads 0; T2 reads 0; both compute 1; T1 writes 1; T2 writes 1. One increment is lost.
+277|A virtual page number and a page offset.
+248|A continuous interval of CPU execution between waits for I/O or other events.
+249|The hardware or OS walks the page table in memory; if the page is absent or invalid it raises a fault.
+250|The producer must wait or receive an error; a design that drops data may discard it instead.
+251|They can block indefinitely because the lock remains held, causing a deadlock or stalled progress.
+252|A free-space bitmap (bit vector).
+253|Segmentation, with base and bounds per segment.
+254|A nonnegative file descriptor; -1 indicates error.
+255|The buffer temporarily stores the burst while the device drains it. Sustained production faster than draining eventually fills it and forces waiting or dropping data.
+256|After start(), the worker and main thread can run concurrently/interleave. join() makes the caller wait until the worker finishes; their exact order before then is not guaranteed.
+257|mkdir -p "$HOME/os_lab12"; cd "$HOME/os_lab12"; mkdir documents backup
+258|Owner: read, write, traverse; group: read and traverse, no write; others: no access.
+236|Memory protection and address-space isolation enforced by the MMU and OS.
+237|chmod 640 report.txt; ls -l report.txt  (expect -rw-r-----).
+238|B, last used at time 2, is least recently used.
+239|The OS interrupts the running process and takes the CPU away; it usually becomes ready until scheduled again.
+240|A file, named through the file system.
+241|A state in which processes or threads wait indefinitely for resources or events held by one another.
+242|User mode.
+243|The process control block (PCB).
+244|Standard error (stderr), normally used for diagnostic output.
+245|The maximum uninterrupted CPU time a process receives per turn before preemption, unless it blocks or finishes sooner.
+246|On Linux, cat /proc/$$/maps. Find [heap] and [stack]; their lines show address ranges and permissions, normally rw-p. Exact ranges vary.
+247|The shell forks a child; the child execs the program; the parent waits for that foreground child and then resumes the prompt.
+225|The size or upper exclusive limit of the valid virtual range; addresses must be less than bounds.
+226|The page whose next use is farthest in the future, or one never used again.
+227|A responds at 0 ms, B at 2 ms, C at 4 ms. First runs: A 0–2, B 2–4, C 4–6.
+228|Defer or deny the request until granting it keeps the system in a safe state.
+229|A zombie: it has exited but retains its exit status until reaped.
+230|The inode's hard-link count decreases by one; the remaining name still refers to the inode.
+231|Wakeups may be spurious, or another thread may change the condition before the waiter reacquires the mutex. Recheck in a loop.
+232|At the back of the ready queue.
+233|A direct pointer addresses one data block; a single indirect pointer addresses a block containing many data-block pointers.
+234|An exec-family call, such as execve().
+235|The heap, shared by threads in the same process.
+213|CPU-bound jobs use their allotments and are demoted; interactive jobs that yield tend to stay high. Periodic boosts return jobs upward and reduce starvation.
+214|On one core the scheduler interleaves their execution; on two cores they can execute at the same instant.
+215|The working set.
+216|It is likely to be used again soon.
+217|132 data blocks: 4 direct + 128 through the single indirect block.
+218|Its process ID (PID).
+219|The mutex protects the predicate and makes checking it and waiting atomic relative to the signaling thread, preventing races and lost wakeups.
+220|They execute simultaneously, typically on distinct cores or processors.
+221|Each lock is exclusive; each thread holds one while waiting for the other, locks are not forcibly preempted, and A waits for B while B waits for A.
+222|An already-open file descriptor still references the inode and data until the last reference closes.
+223|Translation adds one base to every offset, so the entire valid virtual range maps into one contiguous physical extent.
+224|Waiting for the platter to rotate the desired sector under the head.
+200|Persistence: the file system stores file data on nonvolatile storage beyond process lifetimes and normal reboots.
+201|cp -a documents backup/documents_snapshot  (when the destination does not already exist).
+202|Threads share the address space, code, heap and process resources; each has its own registers, program counter and stack.
+203|File size, permissions, owner or timestamps are examples of metadata.
+204|Design the system to make at least one necessary deadlock condition impossible.
+205|For a job you start: sleep 300 & pid=$!; kill "$pid"; wait "$pid"; ps -p "$pid". No process row after the header means it has exited.
+206|Reduce the degree of multiprogramming, or allocate enough frames for working sets; adding RAM may also help.
+207|File-system-wide metadata such as size, block layout, counts and locations of allocation structures.
+208|Manage hardware resources and provide protected abstractions and services to programs.
+209|Serial work, synchronization/communication overhead, contention and the number of cores limit speedup.
+210|The process's CPU context, including registers and program counter, in its saved state.
+211|An independently schedulable execution stream within a process, with its own registers and stack but shared process resources.
+212|It blocks or waits until the mutex becomes available.
+188|Abort a process in the cycle, or preempt and roll back a suitable resource holder when possible.
+189|read().
+190|Read or write fixed-size logical blocks by block number/address, abstracting physical device layout.
+191|Initialize a counting semaphore to 3.
+192|A code region accessing shared state that must be protected against conflicting concurrent execution.
+193|Starvation of lower-priority jobs.
+194|At most one thread enters the protected critical section at a time.
+195|A valid but nonresident page can be loaded and the instruction retried; an invalid access normally causes a protection fault and terminates/signals the process.
+196|As an unstructured sequence of bytes.
+197|The range of virtual addresses a process can use, including mapped code, data, heap and stack.
+198|Acquire the common mutex before checking and removing the first item, treating both operations atomically; release after updating the queue, before processing outside the critical section.
+199|The editor sees a virtual address space; threads or other processes can run concurrently; saving to a file gives the text persistence across runs.
+178|printf 'Backup verified\n' >> report.txt; cat report.txt
+179|In data blocks referenced by pointers in the inode, directly or indirectly.
+180|wc report.txt
+181|File size, data-block pointers and block count, plus modification/change timestamps typically change.
+182|Elapsed time from issuing a request until it completes.
+183|A: [A,–]; B: [A,B]; C: [A,C] (evict B); A: [A,C]; B: [B,C] (evict A); C: [B,C]. Four faults.
+184|A cycle implies deadlock when each resource type has exactly one instance.
+185|grep -rin 'error' documents
+186|The CPU must read/execute instructions, while write protection prevents accidental or unauthorized modification of code.
+187|Turnaround time.
+166|It atomically releases a permit, incrementing the count or waking a waiting thread.
+167|The page whose most recent use was longest ago.
+168|The base and bounds (limit) registers must be loaded for the new process.
+169|find . -type f -name '*.txt'
+170|It is typically demoted to a lower-priority queue.
+171|Their execution periods overlap and their steps may interleave; simultaneous execution is not required.
+172|Standard output (stdout).
+173|Whether the page has been accessed since the bit was last cleared.
+174|Press Ctrl-Z to suspend the foreground job, run jobs to see its number/state, then bg %1 (substitute the actual job number).
+175|ln -s report.txt report_soft.txt; readlink report_soft.txt
+176|Kernel (supervisor) mode.
+177|A page-fault trap.
+155|It has no lasting effect: condition variables do not store signals for future waiters.
+156|5400 = 5 × 1024 + 280. Frame 12 gives physical address 12 × 1024 + 280 = 12568.
+157|Device status such as ready, busy, completion or error bits.
+158|The semaphore retains it by incrementing its count for a later waiter.
+159|Code holds instructions; static data holds globals; heap supports dynamic allocations; stack holds call frames and local variables.
+160|Which data blocks are allocated and which are free, usually one bit per block.
+161|No preemption.
+162|Identifiers or links to free blocks, often chained through the blocks themselves.
+163|On Linux use cat /proc/$$/maps. An x in the permissions column marks an executable mapping.
+164|600 / 2 = 300 I/O operations per second.
+165|User mode cannot execute privileged operations directly; a system call traps to the kernel, which validates and performs the service.
+142|The memory management unit (MMU).
+143|It appears indivisible: other threads cannot observe a partially completed update.
+144|To provide mutual exclusion for shared state or a critical section.
+145|Direct memory access (DMA).
+146|Zero.
+147|Hold and wait.
+148|A consumer may need the mutex to remove an item and create an empty slot. Holding it while waiting for that slot can deadlock both.
+149|The displacement within the selected segment, checked against its bound and added to its base.
+150|Inodes: file metadata and pointers to data blocks, not generally the file names.
+151|The parent directory of the current path component.
+152|A runs 0–2; B arrives and preempts A, runs 2–5; A resumes 5–11.
+153|join().
+154|Starvation is indefinite postponement despite possible progress by others; deadlock is a set of blocked threads waiting on one another's held resources.
+131|The independent copy remains. The hard link still names the same inode. A symbolic link to the removed pathname becomes dangling.
+132|The physical starting address of the process's contiguous region.
+133|mv draft.txt final.txt; rm draft-copy.txt; ls -l final.txt; test ! -e draft-copy.txt && echo removed
+134|Backing storage for pages evicted from RAM, especially anonymous pages that need to be preserved.
+135|The OS saves the program counter and registers in the process context, then restores them when rescheduling it.
+136|fork().
+137|Ready.
+138|touch .labinfo; ls -la
+139|The current working directory.
+140|To control device-specific hardware while providing the OS a common interface.
+141|FIFO: 6 faults; LRU: 5 faults. FIFO evicts by arrival age, while LRU keeps recently used A when C first arrives.
+117|An unsynchronized read or write by another thread to the same value can race with it.
+118|Volatile memory such as RAM.
+119|Read only (r--).
+120|The policy chooses which ready process runs next, and often for how long.
+121|The process is requesting or waiting for that resource.
+122|3192 bytes: 2 × 4096 − 5000.
+123|The current position for the next read or write in the open-file description.
+124|A spinlock can work for very short waits on another core; for long waits a blocking mutex avoids wasting CPU cycles.
+125|Preempt a running process and schedule another, even if it does not voluntarily yield.
+126|6 bits: 16 address bits minus 10 offset bits.
+127|Mutual exclusion, hold and wait, no preemption, and circular wait.
+128|A fixed-size physical-memory block that can hold one page.
+129|Those privileged registers enforce isolation; letting a process change them would let it access others' memory.
+130|The OS resumes or restarts the faulting instruction after loading the page and updating mappings.
+103|Threads share the process file descriptor table and can use the same open descriptors.
+104|Storage holds the executable; the OS loads/maps it into RAM; the CPU fetches and executes its instructions.
+105|They often block or yield for input before consuming a full allotment, so the scheduler keeps them at a higher priority.
+106|Mutual exclusion.
+107|The page offset.
+108|Excessive page faults and paging activity consume most time rather than useful execution.
+109|ps -eo pid,ppid,state,comm
+110|14 − 3 = 11 time units.
+111|Parent and child initially share pages marked copy-on-write. exec replaces the child's address space, avoiding copies of pages it never modified.
+112|Which inode slots are free or allocated.
+113|mkdir os-review; cd os-review; pwd
+114|A write to a shared copy-on-write page triggers a fault and creates a private copy for the writing process.
+115|Allocate a free data block, mark it allocated, add its pointer to the inode or indirect block, update size and timestamps, then write the appended data.
+116|The rate of data transferred, e.g. bytes per second, or operations completed per second.
+90|wait() or waitpid().
+91|CPU virtualization through time sharing and scheduling.
+92|More frequent context switching and scheduling overhead.
+93|Blocked (waiting).
+94|The wait atomically releases the mutex while sleeping and reacquires it before returning.
+95|It operates the device and exposes registers or commands for the OS to communicate with it.
+96|An SSD has no mechanical seek or rotational delay, unlike an HDD.
+97|The scheduler can run another ready thread while the I/O-waiting thread is blocked.
+98|Each virtual page maps independently to an available physical frame via the page table.
+99|Directory entries mapping names to inode numbers.
+100|External fragmentation.
+101|Polling repeatedly checks status and can waste CPU during a long wait; interrupts let the CPU do other work until the device signals completion.
+102|4250: 250 is within the bound, so physical address = 4000 + 250.
+78|Cached directory entries, inodes or blocks can satisfy repeated lookups without reading the device again.
+79|Grant a request only if the resulting state remains safe, using information about maximum demands.
+80|Sequential access to nearby blocks reduces seeks and head movement.
+81|It temporarily stores data to absorb speed differences or bursts between producer and device.
+82|100 IOPS and 400 KiB/s: 200/2 = 100 requests/s; 100 × 4 = 400 KiB/s.
+83|A bitmap uses one bit per block; a free list chains available blocks. A bitmap can be scanned for adjacent free bits, making runs easier to find.
+84|A fixed-size unit used to allocate and transfer file-system data on storage.
+85|It repeatedly checks the lock in a busy-wait loop until it can acquire it.
+86|Response time.
+87|Search/traverse the directory to access known entries, subject to other permissions.
+88|The CPU copies data between device registers and memory.
+89|The filename is a directory entry pointing to an inode; the inode identifies file metadata and blocks; open() returns a process-local descriptor for subsequent operations.
+67|The first consumer may remove the item before the awakened consumer reacquires the mutex. Recheck the predicate in a loop.
+68|Finer locks allow more concurrency but increase complexity, overhead and the risk of deadlock or incorrect lock ordering.
+69|A mutex has an owner that must release it; a semaphore permit can be posted by a different thread to signal an event.
+70|When the buffer is empty, until an item is available.
+71|11; both read 10 and each writes 11, losing one update.
+72|Internal fragmentation.
+73|A protection fault, commonly a segmentation fault, may signal or terminate the process.
+74|The open() system call interface.
+75|111 ns: 0.9 × (1 + 100) + 0.1 × (1 + 200).
+76|The target pathname.
+77|12 bits because 4 KiB = 4096 = 2^12 bytes.
+57|When the buffer is full, until an empty slot becomes available.
+58|The associated mutex must be reacquired before wait returns.
+59|The number of available permits or identical resources initially.
+60|That resource instance is allocated to the process.
+61|cp notes.txt notes-copy.txt; ls -l notes.txt notes-copy.txt
+62|They are hard links to the same file/inode; neither is merely a copy.
+63|The present bit.
+64|The highest-priority nonempty ready queue.
+65|Pointers or addresses of data blocks, including indirect pointers for larger files.
+66|Lock the mutex, check the buffer in a loop, atomically release the mutex and wait on the condition. The producer adds an item under the lock and signals; the consumer wakes, reacquires the lock, rechecks and removes the item.
+45|sleep 300 & jobs -l
+46|The TLB contains only a subset of translations; the page-table entry can be present even if its translation is not cached.
+47|The page that entered memory earliest.
+48|A shared-state predicate to become true, typically checked under a mutex in a loop.
+49|The job that has been in the ready queue longest, by arrival order.
+50|Acknowledge the interrupt, record completion and wake or ready the waiting process; further processing may be deferred.
+51|Recent virtual-page to physical-frame translations and associated protection information.
+52|0 → 5000; 299 → 5299; 300 is out of bounds and faults.
+53|Ready.
+54|The spinner consumes the core while the holder cannot run to release the lock, wasting CPU and delaying progress.
+55|Abort or roll back one process to release resources. Its uncommitted work may be lost and must be restarted.
+56|ps -p $$ -o pid,ppid,state,comm  (PID, parent PID, state, command).
+32|The result depends on the timing or interleaving of unsynchronized accesses to shared state, at least one of which writes.
+33|One kernel thread.
+34|The HDD incurs seeks and rotational delays between distant blocks; the SSD has no mechanical head movement, generally giving lower random-access latency.
+35|It allocates lower-level tables only for mapped program and stack ranges; unmapped branches need no lower-level tables.
+36|Initialize to 3. Three wait operations acquire permits; the fourth blocks until a worker posts a permit after releasing a printer.
+37|ln report.txt report_hard.txt; ls -li report.txt report_hard.txt
+38|A program is passive code on storage; a process is a running instance with execution state and resources.
+39|An inode number identifying the file.
+40|The PID stays the same; exec replaces the program image in the existing process.
+41|The corresponding page-table entry.
+42|Each user thread maps to a kernel thread, so the OS can schedule them simultaneously on separate cores.
+43|The access is invalid: address 300 is not less than bounds 300, so it faults.
+44|Hold and wait.
+19|A single coarse lock serializes unrelated operations, reducing concurrency and increasing contention.
+20|The CPU configures DMA; the DMA engine transfers data directly between device and RAM; an interrupt notifies the CPU at completion.
+21|The scheduler interleaves their execution by time-slicing one core.
+22|head -n 3 report.txt; tail -n 2 report.txt
+23|ls -li report.txt  (shows inode, permissions, link count, owner and group).
+24|Whether the page has been modified since it was loaded or last cleaned.
+25|The kernel.
+26|Each process has a separate virtual address space and page table, so the same virtual address can map to different physical memory.
+27|/home/student/notes.txt
+28|Resource management and allocation, including scheduling or spooling access to the printer.
+29|The device raises an interrupt.
+30|An absolute path.
+31|Short jobs wait behind the long job, producing high waiting times and poor responsiveness.
+7|The disk arm moves the read/write head to the desired track.
+8|Heap and stack have separate segment bases and bounds, so each occupies its own physical extent without allocating the virtual gap.
+9|Different mutexes do not exclude one another. All threads must use the same mutex for the shared counter.
+10|Signal wakes one waiter; broadcast wakes all waiters. They must reacquire the mutex and recheck the predicate.
+11|Directly to a data block.
+12|Prevention forbids a necessary condition; avoidance grants only safe requests; detection permits allocations and checks for deadlock, followed by recovery.
+13|Addresses of data blocks.
+14|A 0–6, B 6–8, C 8–9. Turnarounds are 6, 7 and 7 ms; average = 20/3 ≈ 6.67 ms.
+15|A virtual address.
+16|3 blocks: ceil(9000 / 4096) = 3.
+17|Standard input (stdin).
+18|Ready, awaiting CPU scheduling.
+1|The physical frame that contains the mapped virtual page.
+2|Thread.start().
+3|Initially empty=3, full=0. After produce: empty=2, full=1; after consume: empty=3, full=0.
+4|It releases the calling process's file descriptor and its reference to the open-file description; the underlying object remains while other references exist.
+5|Zero.
+6|Allocation edges X → A and Y → B; request edges A → Y and B → X. The cycle X → A → Y → B → X indicates deadlock for single-instance locks.
+</textarea>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111e2b;--line:#263b49;--ink:#edf7f6;--muted:#9db5bb;--mint:#a8f2d5;--teal:#42c6a3;--amber:#f9c77a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#153b39 0,transparent 37%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button,select,input{border:1px solid var(--line);border-radius:12px;background:#172734;color:var(--ink)}button{cursor:pointer;padding:.72rem 1rem;font-weight:650}button:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:var(--mint);border-color:var(--mint);color:#08241e}button.active{background:#255c50;border-color:#63d7b6;color:#e8fff7}select,input{padding:.65rem .8rem}input[type=number]{width:6rem}textarea#attempt{width:100%;min-height:110px;resize:vertical;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#0b1620;color:var(--ink)}[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding:28px 28px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.03em}.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:#09261f}.tag{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mint);font-weight:800}.topnote{color:var(--muted);font-size:.85rem}.intro{padding:44px 0 28px}.intro h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em;margin:.4rem 0}.intro p{color:var(--muted);max-width:660px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px}.card,.side{border:1px solid var(--line);border-radius:24px;background:rgba(17,30,43,.94);box-shadow:0 16px 50px #0003}.card{padding:28px;min-height:430px}.side{padding:24px;align-self:start}.controls,.row,.nav,.grade{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls{justify-content:space-between;gap:14px;margin-bottom:28px}.switch{display:flex;gap:6px}.position{color:var(--muted);font-size:.9rem}.question{border-top:1px solid var(--line);padding-top:28px}.qno{color:var(--teal);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.question h2{font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.28;letter-spacing:-.02em;font-weight:650;margin:14px 0 24px;min-height:90px}.helper{color:var(--muted);font-size:.9rem}.answer{margin:20px 0;padding:18px 20px;border-left:3px solid var(--teal);border-radius:4px 14px 14px 4px;background:#1b3535;white-space:pre-wrap}.answer strong{display:block;color:var(--mint);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.nav{justify-content:space-between;border-top:1px solid var(--line);margin-top:28px;padding-top:20px}.side h3{margin:0 0 4px;font-size:1.1rem}.metric{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}.metric b{color:var(--ink);font-size:1.1rem}.side label{display:block;color:var(--muted);font-size:.8rem;font-weight:700;margin:22px 0 7px}.side select{width:100%}.side .row{margin-top:10px}.tiny{font-size:.8rem;color:var(--muted)}.warning{color:var(--amber)}footer{color:var(--muted);font-size:.8rem;margin-top:24px}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}.wrap{padding:20px 16px 40px}.topnote{display:none}.intro{padding-top:32px}.card{padding:22px}.question h2{min-height:0}}
+.card{display:flex;flex-direction:column;height:min(700px,calc(100vh - 100px));min-height:430px;align-self:start}.card .controls,.card .nav{flex:0 0 auto}.card .question{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding-right:8px}
+.question{scrollbar-width:thin;scrollbar-color:#54887f transparent}.question::-webkit-scrollbar{width:8px}.question::-webkit-scrollbar-thumb{background:#54887f;border-radius:8px}
+.card .question{padding-top:18px}.question h2{margin-bottom:12px}
+</style>
+<div class="wrap">
+<header class="top"><div class="brand"><span class="logo">OS</span><span>FINAL / DRILL</span></div><div class="topnote">CSS 331 · Operating Systems · Kuanyshbek Mamay</div></header>
+<section class="intro"><div class="tag">A study companion</div><h1>Practice, recall,<br>repeat.</h1><p>Work through the final question bank with flashcards or an open-response drill. Reveal the model answer, then mark your own recall.</p></section>
+<main class="layout"><section class="card" aria-label="Study card">
+<div class="controls"><div class="switch" role="group" aria-label="Study mode"><button id="flash" class="active" aria-pressed="true">Flashcards</button><button id="quiz" aria-pressed="false">Quiz drill</button></div><span id="position" class="position"></span></div>
+<div class="question" tabindex="0" role="region" aria-label="Question and answer"><div id="qno" class="qno"></div><h2 id="question"></h2><div id="quizInput" hidden><label class="helper" for="attempt">Write your answer before revealing</label><textarea id="attempt" placeholder="What do you remember?"></textarea></div><p id="hint" class="helper">Think it through, then turn the card.</p><button id="reveal" class="primary">Reveal answer</button><div id="answer" class="answer" hidden><strong>Model answer</strong><span id="answerText"></span></div><div id="grade" class="grade" hidden><span class="helper">How did you do?</span><button id="review">Review again</button><button id="known">Got it ✓</button></div></div>
+<div class="nav"><button id="prev">← Previous</button><button id="shuffle">Shuffle order</button><button id="next">Next →</button></div></section>
+<aside class="side"><div class="tag">Your progress</div><h3>Keep going.</h3><p class="tiny">Self-marked on this browser and device.</p><div class="metric"><span>Got it</span><b id="knownCount">0</b></div><div class="metric"><span>Review again</span><b id="reviewCount">0</b></div><div class="metric"><span>Not marked</span><b id="unmarkedCount">0</b></div><label for="filter">Study set</label><select id="filter"><option value="all">All questions</option><option value="review">Review again</option><option value="known">Got it</option><option value="unmarked">Not marked</option></select><label for="jump">Go to question</label><div class="row"><input id="jump" type="number" min="1" max="300" placeholder="1–300"><button id="go">Go</button></div><p id="notice" class="tiny" role="status"></p><p id="coverage" class="tiny"></p><button id="reset">Reset marks</button></aside></main><footer>Model answers are for preparation; compare with your lectures and course conventions. Quiz grading is self-assessed.</footer></div>
+<script>
+const $ = id => document.getElementById(id);
+const questions = $('questions').value.split(/\r?\n/).map(line => line.match(/^\s*(\d+)\.\s*(.*)$/)).filter(Boolean).map(m => ({id:Number(m[1]), q:m[2].trim()}));
+const answers = new Map($('answers').value.split(/\r?\n/).map(line => line.match(/^\s*(\d+)\|(.*)$/)).filter(Boolean).map(m => [Number(m[1]), m[2].trim()]));
+const items = questions.sort((a,b) => a.id-b.id); const byId = new Map(items.map(x => [x.id,x]));
+let marks = {}; let storageOK = true; try { marks = JSON.parse(localStorage.getItem('os-final-drill-marks') || '{}'); } catch(e) { storageOK = false; }
+let order = items.map(x => x.id), index = 0, mode = 'flash';
+const missing = items.filter(x => !answers.get(x.id)).map(x => x.id);
+$('coverage').textContent = items.length + ' questions · ' + (items.length-missing.length) + ' model answers' + (missing.length ? '. Missing: ' + missing.join(', ') : '') + (storageOK ? '' : '. Marks are temporary in this browser.');
+if (missing.length) $('coverage').classList.add('warning');
+function saveMarks(){ try { localStorage.setItem('os-final-drill-marks',JSON.stringify(marks)); } catch(e) { storageOK=false; $('notice').textContent='Marks are temporary in this browser.'; } }
+function stats(){ const vals=items.map(x=>marks[x.id]); $('knownCount').textContent=vals.filter(v=>v==='known').length; $('reviewCount').textContent=vals.filter(v=>v==='review').length; $('unmarkedCount').textContent=vals.filter(v=>!v).length; }
+function build(){ const f=$('filter').value; order=items.filter(x=>f==='all' || (f==='unmarked' ? !marks[x.id] : marks[x.id]===f)).map(x=>x.id); index=0; render(); }
+function render(){document.querySelector('.question').scrollTop=0; const id=order[index], item=byId.get(id); $('answer').hidden=true; $('grade').hidden=true; $('reveal').hidden=false; $('attempt').value=''; $('quizInput').hidden=mode!=='quiz'; $('hint').textContent=mode==='quiz' ? 'Compare your response with the model answer, then assess yourself.' : 'Think it through, then turn the card.'; $('flash').classList.toggle('active',mode==='flash'); $('quiz').classList.toggle('active',mode==='quiz'); $('flash').setAttribute('aria-pressed',mode==='flash'); $('quiz').setAttribute('aria-pressed',mode==='quiz'); $('prev').disabled=$('next').disabled=$('reveal').disabled=!item; if(!item){ $('qno').textContent='STUDY SET'; $('question').textContent='No questions in this set yet.'; $('position').textContent='0 / 0'; $('quizInput').hidden=true; $('hint').textContent='Choose another set to continue.'; stats(); return; } $('qno').textContent='QUESTION ' + id; $('question').textContent=item.q; $('position').textContent=(index+1)+' / '+order.length + (marks[id] ? ' · ' + (marks[id]==='known'?'Got it':'Review again') : ''); $('answerText').textContent=answers.get(id) || 'No model answer available yet.'; stats(); }
+$('flash').onclick=()=>{mode='flash';render()}; $('quiz').onclick=()=>{mode='quiz';render()};
+$('reveal').onclick=()=>{ $('answer').hidden=false; $('grade').hidden=false; $('reveal').hidden=true; const p=document.querySelector('.question'), a=$('answer'), g=$('grade'); const need=g.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+16, max=a.getBoundingClientRect().top-p.getBoundingClientRect().top; p.scrollTop+=Math.max(0,Math.min(need,max)); };
+function mark(value){ if(!order.length)return; marks[order[index]]=value; saveMarks(); if($('filter').value==='all'){ index=(index+1)%order.length; render(); } else { const old=index, f=$('filter').value; order=items.filter(x=>f==='unmarked' ? !marks[x.id] : marks[x.id]===f).map(x=>x.id); index=Math.min(old,Math.max(0,order.length-1)); render(); } }
+$('known').onclick=()=>mark('known'); $('review').onclick=()=>mark('review');
+$('prev').onclick=()=>{if(order.length){index=(index-1+order.length)%order.length;render()}}; $('next').onclick=()=>{if(order.length){index=(index+1)%order.length;render()}};
+$('shuffle').onclick=()=>{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]} index=0; render(); };
+$('filter').onchange=()=>{ $('notice').textContent=''; build(); };
+$('go').onclick=()=>{ const n=Number($('jump').value), found=order.indexOf(n); if(found<0){$('notice').textContent='Question not in this set. Choose All questions to find it.';return} index=found; $('notice').textContent=''; render(); };
+$('jump').onkeydown=e=>{if(e.key==='Enter') $('go').click()};
+$('reset').onclick=()=>{if(confirm('Reset all your study marks?')){marks={};saveMarks();build()}};
+render();
+</script>
+</body>
+</html>
+</body>
+</html>
