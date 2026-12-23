@@ -617,6 +617,7 @@
 .question{scrollbar-width:thin;scrollbar-color:#54887f transparent}.question::-webkit-scrollbar{width:8px}.question::-webkit-scrollbar-thumb{background:#54887f;border-radius:8px}
 .card .question{padding-top:18px}.question h2{margin-bottom:12px}
 .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);background:#172734;color:var(--muted)}.badge.type-linux{border-color:#63d7b6;color:var(--mint);background:#183a34}.badge.type-calc,.badge.type-draw{border-color:#d6a95d;color:var(--amber);background:#332714}.badge.exam-part{border-color:var(--teal);color:#e8fff7;background:#224c44}.exam-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;border:1px solid var(--teal);border-radius:14px;background:#14302d}.exam-bar strong{color:var(--mint);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}.exam-timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem;color:var(--ink)}.exam-timer.warn{color:var(--amber)}.side .btn-block{width:100%;margin-top:10px}.side .row-gap{display:flex;gap:8px;margin-top:10px}.side .row-gap button{flex:1;padding:.55rem .7rem;font-size:.85rem}button.exam-btn{background:#183c36;border-color:var(--teal);color:var(--mint)}button.exam-btn:hover{background:#21524a}
+.read-list{flex:1 1 auto;min-height:0;overflow-y:auto;border-top:1px solid var(--line);padding-top:16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#54887f transparent}.read-list::-webkit-scrollbar{width:8px}.read-list::-webkit-scrollbar-thumb{background:#54887f;border-radius:8px}.read-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0e1925;position:sticky;top:0;z-index:2}.read-group{margin-bottom:22px}.read-group-title{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:800;padding:6px 0 8px;border-bottom:1px solid var(--line);margin-bottom:10px}.qa-row{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#132331;margin-bottom:10px}.qa-row.is-seen{border-color:#2e6b5e;background:#122a2a}.qa-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.qa-q{font-weight:650;font-size:1rem;line-height:1.38;margin:0 0 8px;color:var(--ink)}.qa-a{font-size:.94rem;line-height:1.45;padding:10px 12px;border-left:3px solid var(--teal);border-radius:4px 10px 10px 4px;background:#1a3333;color:#e4f4f1;white-space:pre-wrap}.seen-toggle{padding:.3rem .68rem;font-size:.74rem;border-radius:999px}.seen-toggle.on{background:#22584c;border-color:#63d7b6;color:var(--mint)}
 </style>
 <div class="wrap">
 <header class="top"><div class="brand"><span class="logo">OS</span><span>FINAL / DRILL</span></div><div class="topnote">CSS 331 · Operating Systems · Kuanyshbek Mamay</div></header>
@@ -624,8 +625,9 @@
 <main class="layout"><section class="card" aria-label="Study card">
 <div id="examBar" class="exam-bar" hidden><div><strong id="examTitle">Mock Final · 40 Q · 100 pts</strong><div class="tiny" id="examBreakdown">Part A: 30 × 1 pt · Part B: 7 × 7 pts · Part C: 3 × 7 pts · No calculator</div></div><div class="row"><span id="examTimer" class="exam-timer">100:00</span><button id="pauseTimer">Pause</button><button id="exitExam">Exit mock</button></div></div>
 <div class="controls"><div class="switch" role="group" aria-label="Study mode"><button id="read" aria-pressed="false">Read Q&amp;A</button><button id="flash" class="active" aria-pressed="true">Flashcards</button><button id="quiz" aria-pressed="false">Quiz drill</button></div><span id="position" class="position"></span></div>
-<div class="question" tabindex="0" role="region" aria-label="Question and answer"><div class="badges"><span id="qno" class="qno"></span><span id="typeBadge" class="badge" hidden></span><span id="topicBadge" class="badge" hidden></span><span id="partBadge" class="badge exam-part" hidden></span></div><h2 id="question"></h2><div id="quizInput" hidden><label class="helper" for="attempt">Write your answer before revealing</label><textarea id="attempt" placeholder="What do you remember?"></textarea></div><p id="hint" class="helper">Think it through, then turn the card.</p><button id="reveal" class="primary">Reveal answer</button><div id="answer" class="answer" hidden><strong>Model answer</strong><span id="answerText"></span></div><div id="readActions" class="grade" hidden><span id="seenHint" class="helper"></span><button id="testSeenBtn" class="exam-btn" disabled>Test seen (0)</button></div><div id="grade" class="grade" hidden><span class="helper">How did you do?</span><button id="review">Review again</button><button id="known">Got it ✓</button></div></div>
-<div class="nav"><button id="prev">← Previous</button><button id="shuffle">Shuffle order</button><button id="next">Next →</button></div></section>
+<div id="readListView" class="read-list" hidden><div class="read-toolbar"><span id="readListHint" class="helper"></span><div class="row"><button id="markAllSeenBtn">Mark all shown seen</button><button id="testSeenBtn" class="exam-btn" disabled>Test seen (0)</button></div></div><div id="readListBody"></div></div>
+<div id="cardView" class="question" tabindex="0" role="region" aria-label="Question and answer"><div class="badges"><span id="qno" class="qno"></span><span id="typeBadge" class="badge" hidden></span><span id="topicBadge" class="badge" hidden></span><span id="partBadge" class="badge exam-part" hidden></span></div><h2 id="question"></h2><div id="quizInput" hidden><label class="helper" for="attempt">Write your answer before revealing</label><textarea id="attempt" placeholder="What do you remember?"></textarea></div><p id="hint" class="helper">Think it through, then turn the card.</p><button id="reveal" class="primary">Reveal answer</button><div id="answer" class="answer" hidden><strong>Model answer</strong><span id="answerText"></span></div><div id="grade" class="grade" hidden><span class="helper">How did you do?</span><button id="review">Review again</button><button id="known">Got it ✓</button></div></div>
+<div id="cardNav" class="nav"><button id="prev">← Previous</button><button id="shuffle">Shuffle order</button><button id="next">Next →</button></div></section>
 <aside class="side"><div class="tag">Your progress</div><h3>Keep going.</h3><p class="tiny">Self-marked on this browser and device.</p><div class="metric"><span>Got it</span><b id="knownCount">0</b></div><div class="metric"><span>Review again</span><b id="reviewCount">0</b></div><div class="metric"><span>Seen (Read Q&amp;A)</span><b id="seenCount">0</b></div><div class="metric"><span>Not marked</span><b id="unmarkedCount">0</b></div><label for="filter">Study set</label><select id="filter"><option value="all">All questions</option><option value="seen">Seen (ready to test)</option><option value="review">Review again</option><option value="known">Got it</option><option value="unmarked">Not marked</option></select><label for="typeFilter">Question type</label><select id="typeFilter"><option value="all">All types (300)</option><option value="theory">Concepts / Theory (253)</option><option value="calc">Calculations &amp; Traces (20)</option><option value="draw">Draw / Sketch (4)</option><option value="linux">Linux Commands (23)</option></select><label for="topicFilter">Topic</label><select id="topicFilter"><option value="all">All topics</option><option value="processes">Intro &amp; Processes</option><option value="scheduling">CPU Scheduling</option><option value="memory">Memory &amp; Address Spaces</option><option value="paging_vm">Paging &amp; Virtual Memory</option><option value="threads_sync">Threads, Locks &amp; Sync</option><option value="deadlocks">Deadlocks</option><option value="io">I/O &amp; Storage</option><option value="fs">File Systems</option><option value="linux">Linux Commands</option></select><button id="startMock" class="btn-block exam-btn">Mock Final (40 Q · 100m)</button><label for="jump">Go to question</label><div class="row"><input id="jump" type="number" min="1" max="300" placeholder="1–300"><button id="go">Go</button></div><p id="notice" class="tiny" role="status"></p><p id="coverage" class="tiny"></p><button id="reset">Reset marks</button></aside></main><footer>Model answers are for preparation; compare with your lectures and course conventions. Quiz grading is self-assessed.</footer></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -753,19 +755,60 @@ function build(){
   order = items.filter(matchesFilters).map(x=>x.id);
   index = 0; render();
 }
+function escHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderReadList(){
+  const list = order.map(id => byId.get(id)).filter(Boolean);
+  const seenInOrder = list.filter(x => seen[x.id]).length;
+  $('readListHint').textContent = 'Showing ' + list.length + ' Q&A · Seen: ' + seenInOrder + ' / ' + list.length;
+  $('testSeenBtn').textContent = 'Test seen (' + seenInOrder + ')';
+  $('testSeenBtn').disabled = seenInOrder === 0;
+  $('markAllSeenBtn').disabled = list.length === 0;
+  $('position').textContent = list.length + ' shown';
+  const body = $('readListBody');
+  if(!list.length){
+    body.innerHTML = '<p class="helper">No questions match these filters.</p>';
+    stats(); return;
+  }
+  const topicOrder = ['linux','processes','scheduling','memory','paging_vm','threads_sync','deadlocks','io','fs'];
+  const groups = new Map();
+  for(const x of list){
+    if(!groups.has(x.topic)) groups.set(x.topic, []);
+    groups.get(x.topic).push(x);
+  }
+  let html = '';
+  for(const tp of topicOrder){
+    const arr = groups.get(tp);
+    if(!arr || !arr.length) continue;
+    html += '<section class="read-group"><div class="read-group-title"><span>' + escHtml(TOPIC_LABELS[tp] || tp) + '</span><span>' + arr.length + '</span></div>';
+    for(const x of arr){
+      const isSeen = !!seen[x.id];
+      html += '<article class="qa-row' + (isSeen ? ' is-seen' : '') + '" data-qid="' + x.id + '">'
+        + '<div class="qa-head"><div class="badges"><span class="qno">Q' + x.id + '</span><span class="badge type-' + x.type + '">' + escHtml(TYPE_LABELS[x.type]) + '</span></div>'
+        + '<button class="seen-toggle' + (isSeen ? ' on' : '') + '" data-seen-id="' + x.id + '">' + (isSeen ? 'Seen ✓' : 'Mark seen') + '</button></div>'
+        + '<p class="qa-q">' + escHtml(x.q) + '</p>'
+        + '<div class="qa-a">' + escHtml(answers.get(x.id) || '') + '</div></article>';
+    }
+    html += '</section>';
+  }
+  body.innerHTML = html;
+  stats();
+}
 function render(){
-  document.querySelector('.question').scrollTop=0;
-  const id=order[index], item=byId.get(id);
   const isRead = mode==='read';
-  if(isRead && item && !seen[id]){ seen[id]=1; saveSeen(); }
-  $('answer').hidden=!isRead; $('grade').hidden=true; $('reveal').hidden=isRead; $('readActions').hidden=!isRead; $('attempt').value='';
-  $('quizInput').hidden=mode!=='quiz';
   $('read').classList.toggle('active',isRead); $('flash').classList.toggle('active',mode==='flash'); $('quiz').classList.toggle('active',mode==='quiz');
   $('read').setAttribute('aria-pressed',isRead); $('flash').setAttribute('aria-pressed',mode==='flash'); $('quiz').setAttribute('aria-pressed',mode==='quiz');
+  $('readListView').hidden = !isRead;
+  $('cardView').hidden = isRead;
+  $('cardNav').hidden = isRead;
+  if(isRead){ renderReadList(); return; }
+  $('cardView').scrollTop=0;
+  const id=order[index], item=byId.get(id);
+  $('answer').hidden=true; $('grade').hidden=true; $('reveal').hidden=false; $('attempt').value='';
+  $('quizInput').hidden=mode!=='quiz';
   $('prev').disabled=$('next').disabled=$('reveal').disabled=!item;
   if(!item){
     $('qno').textContent='STUDY SET'; $('typeBadge').hidden=true; $('topicBadge').hidden=true; $('partBadge').hidden=true;
-    $('answer').hidden=true; $('readActions').hidden=true; $('reveal').hidden=true;
+    $('answer').hidden=true; $('reveal').hidden=true;
     $('question').textContent='No questions match these filters.'; $('position').textContent='0 / 0';
     $('quizInput').hidden=true; $('hint').textContent='Adjust your filters to continue.'; stats(); return;
   }
@@ -773,25 +816,27 @@ function render(){
   const tb=$('typeBadge'); tb.hidden=false; tb.textContent=TYPE_LABELS[item.type]; tb.className='badge type-'+item.type;
   const tpb=$('topicBadge'); tpb.hidden=false; tpb.textContent=TOPIC_LABELS[item.topic];
   const pb=$('partBadge'); if(mockMode && mockParts.has(id)){ pb.hidden=false; pb.textContent=mockParts.get(id); } else { pb.hidden=true; }
-  let hint = isRead ? 'Read through Q&A. Every card you open is automatically saved as Seen.' : mode==='quiz' ? 'Compare your response with the model answer, then assess yourself.' : 'Think it through, then turn the card.';
-  if(!isRead && item.type==='draw') hint = 'Sketch the diagram/Gantt chart on paper first, then reveal to compare.';
-  else if(!isRead && item.type==='calc') hint = 'Solve it by hand (no calculator on the final!), then reveal.';
-  else if(!isRead && item.type==='linux') hint = 'Write the exact Linux command(s), options, paths, and verification step.';
+  let hint = mode==='quiz' ? 'Compare your response with the model answer, then assess yourself.' : 'Think it through, then turn the card.';
+  if(item.type==='draw') hint = 'Sketch the diagram/Gantt chart on paper first, then reveal to compare.';
+  else if(item.type==='calc') hint = 'Solve it by hand (no calculator on the final!), then reveal.';
+  else if(item.type==='linux') hint = 'Write the exact Linux command(s), options, paths, and verification step.';
   $('hint').textContent=hint;
-  if(isRead){
-    const seenInOrder = order.filter(qid => seen[qid]).length;
-    $('seenHint').textContent = 'Seen in this set: ' + seenInOrder + ' / ' + order.length;
-    $('testSeenBtn').textContent = 'Test seen (' + seenInOrder + ')';
-    $('testSeenBtn').disabled = seenInOrder === 0;
-  }
   $('question').textContent=item.q;
-  $('position').textContent=(index+1)+' / '+order.length + (marks[id] ? ' · ' + (marks[id]==='known'?'Got it':'Review again') : (isRead ? ' · Seen' : ''));
+  $('position').textContent=(index+1)+' / '+order.length + (marks[id] ? ' · ' + (marks[id]==='known'?'Got it':'Review again') : '');
   $('answerText').textContent=answers.get(id) || 'No model answer available yet.';
   stats();
 }
 $('read').onclick=()=>{mode='read';render()}; $('flash').onclick=()=>{mode='flash';render()}; $('quiz').onclick=()=>{mode='quiz';render()};
 $('testSeenBtn').onclick=testSeen;
-$('reveal').onclick=()=>{ $('answer').hidden=false; $('grade').hidden=false; $('reveal').hidden=true; const p=document.querySelector('.question'), a=$('answer'), g=$('grade'); const need=g.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+16, max=a.getBoundingClientRect().top-p.getBoundingClientRect().top; p.scrollTop+=Math.max(0,Math.min(need,max)); };
+$('markAllSeenBtn').onclick=()=>{ for(const id of order) seen[id]=1; saveSeen(); renderReadList(); };
+$('readListBody').onclick=e=>{
+  const btn = e.target.closest('[data-seen-id]');
+  if(!btn) return;
+  const id = Number(btn.getAttribute('data-seen-id'));
+  if(seen[id]) delete seen[id]; else seen[id]=1;
+  saveSeen(); renderReadList();
+};
+$('reveal').onclick=()=>{ $('answer').hidden=false; $('grade').hidden=false; $('reveal').hidden=true; const p=$('cardView'), a=$('answer'), g=$('grade'); const need=g.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+16, max=a.getBoundingClientRect().top-p.getBoundingClientRect().top; p.scrollTop+=Math.max(0,Math.min(need,max)); };
 function mark(value){
   if(!order.length)return;
   marks[order[index]]=value; saveMarks();
