@@ -623,10 +623,10 @@
 <section class="intro"><div class="tag">A study companion</div><h1>Practice, recall,<br>repeat.</h1><p>Work through the 300-question final bank by type, topic, or a timed 40-question Mock Final matching the real exam rubric (30 MCQ-style · 7 Open · 3 Linux).</p></section>
 <main class="layout"><section class="card" aria-label="Study card">
 <div id="examBar" class="exam-bar" hidden><div><strong id="examTitle">Mock Final · 40 Q · 100 pts</strong><div class="tiny" id="examBreakdown">Part A: 30 × 1 pt · Part B: 7 × 7 pts · Part C: 3 × 7 pts · No calculator</div></div><div class="row"><span id="examTimer" class="exam-timer">100:00</span><button id="pauseTimer">Pause</button><button id="exitExam">Exit mock</button></div></div>
-<div class="controls"><div class="switch" role="group" aria-label="Study mode"><button id="flash" class="active" aria-pressed="true">Flashcards</button><button id="quiz" aria-pressed="false">Quiz drill</button></div><span id="position" class="position"></span></div>
-<div class="question" tabindex="0" role="region" aria-label="Question and answer"><div class="badges"><span id="qno" class="qno"></span><span id="typeBadge" class="badge" hidden></span><span id="topicBadge" class="badge" hidden></span><span id="partBadge" class="badge exam-part" hidden></span></div><h2 id="question"></h2><div id="quizInput" hidden><label class="helper" for="attempt">Write your answer before revealing</label><textarea id="attempt" placeholder="What do you remember?"></textarea></div><p id="hint" class="helper">Think it through, then turn the card.</p><button id="reveal" class="primary">Reveal answer</button><div id="answer" class="answer" hidden><strong>Model answer</strong><span id="answerText"></span></div><div id="grade" class="grade" hidden><span class="helper">How did you do?</span><button id="review">Review again</button><button id="known">Got it ✓</button></div></div>
+<div class="controls"><div class="switch" role="group" aria-label="Study mode"><button id="read" aria-pressed="false">Read Q&amp;A</button><button id="flash" class="active" aria-pressed="true">Flashcards</button><button id="quiz" aria-pressed="false">Quiz drill</button></div><span id="position" class="position"></span></div>
+<div class="question" tabindex="0" role="region" aria-label="Question and answer"><div class="badges"><span id="qno" class="qno"></span><span id="typeBadge" class="badge" hidden></span><span id="topicBadge" class="badge" hidden></span><span id="partBadge" class="badge exam-part" hidden></span></div><h2 id="question"></h2><div id="quizInput" hidden><label class="helper" for="attempt">Write your answer before revealing</label><textarea id="attempt" placeholder="What do you remember?"></textarea></div><p id="hint" class="helper">Think it through, then turn the card.</p><button id="reveal" class="primary">Reveal answer</button><div id="answer" class="answer" hidden><strong>Model answer</strong><span id="answerText"></span></div><div id="readActions" class="grade" hidden><span id="seenHint" class="helper"></span><button id="testSeenBtn" class="exam-btn" disabled>Test seen (0)</button></div><div id="grade" class="grade" hidden><span class="helper">How did you do?</span><button id="review">Review again</button><button id="known">Got it ✓</button></div></div>
 <div class="nav"><button id="prev">← Previous</button><button id="shuffle">Shuffle order</button><button id="next">Next →</button></div></section>
-<aside class="side"><div class="tag">Your progress</div><h3>Keep going.</h3><p class="tiny">Self-marked on this browser and device.</p><div class="metric"><span>Got it</span><b id="knownCount">0</b></div><div class="metric"><span>Review again</span><b id="reviewCount">0</b></div><div class="metric"><span>Not marked</span><b id="unmarkedCount">0</b></div><label for="filter">Study set</label><select id="filter"><option value="all">All questions</option><option value="review">Review again</option><option value="known">Got it</option><option value="unmarked">Not marked</option></select><label for="typeFilter">Question type</label><select id="typeFilter"><option value="all">All types (300)</option><option value="theory">Concepts / Theory (253)</option><option value="calc">Calculations &amp; Traces (20)</option><option value="draw">Draw / Sketch (4)</option><option value="linux">Linux Commands (23)</option></select><label for="topicFilter">Topic</label><select id="topicFilter"><option value="all">All topics</option><option value="processes">Intro &amp; Processes</option><option value="scheduling">CPU Scheduling</option><option value="memory">Memory &amp; Address Spaces</option><option value="paging_vm">Paging &amp; Virtual Memory</option><option value="threads_sync">Threads, Locks &amp; Sync</option><option value="deadlocks">Deadlocks</option><option value="io">I/O &amp; Storage</option><option value="fs">File Systems</option><option value="linux">Linux Commands</option></select><button id="startMock" class="btn-block exam-btn">Mock Final (40 Q · 100m)</button><label for="jump">Go to question</label><div class="row"><input id="jump" type="number" min="1" max="300" placeholder="1–300"><button id="go">Go</button></div><p id="notice" class="tiny" role="status"></p><p id="coverage" class="tiny"></p><button id="reset">Reset marks</button></aside></main><footer>Model answers are for preparation; compare with your lectures and course conventions. Quiz grading is self-assessed.</footer></div>
+<aside class="side"><div class="tag">Your progress</div><h3>Keep going.</h3><p class="tiny">Self-marked on this browser and device.</p><div class="metric"><span>Got it</span><b id="knownCount">0</b></div><div class="metric"><span>Review again</span><b id="reviewCount">0</b></div><div class="metric"><span>Seen (Read Q&amp;A)</span><b id="seenCount">0</b></div><div class="metric"><span>Not marked</span><b id="unmarkedCount">0</b></div><label for="filter">Study set</label><select id="filter"><option value="all">All questions</option><option value="seen">Seen (ready to test)</option><option value="review">Review again</option><option value="known">Got it</option><option value="unmarked">Not marked</option></select><label for="typeFilter">Question type</label><select id="typeFilter"><option value="all">All types (300)</option><option value="theory">Concepts / Theory (253)</option><option value="calc">Calculations &amp; Traces (20)</option><option value="draw">Draw / Sketch (4)</option><option value="linux">Linux Commands (23)</option></select><label for="topicFilter">Topic</label><select id="topicFilter"><option value="all">All topics</option><option value="processes">Intro &amp; Processes</option><option value="scheduling">CPU Scheduling</option><option value="memory">Memory &amp; Address Spaces</option><option value="paging_vm">Paging &amp; Virtual Memory</option><option value="threads_sync">Threads, Locks &amp; Sync</option><option value="deadlocks">Deadlocks</option><option value="io">I/O &amp; Storage</option><option value="fs">File Systems</option><option value="linux">Linux Commands</option></select><button id="startMock" class="btn-block exam-btn">Mock Final (40 Q · 100m)</button><label for="jump">Go to question</label><div class="row"><input id="jump" type="number" min="1" max="300" placeholder="1–300"><button id="go">Go</button></div><p id="notice" class="tiny" role="status"></p><p id="coverage" class="tiny"></p><button id="reset">Reset marks</button></aside></main><footer>Model answers are for preparation; compare with your lectures and course conventions. Quiz grading is self-assessed.</footer></div>
 <script>
 const $ = id => document.getElementById(id);
 const questions = $('questions').value.split(/\r?\n/).map(line => line.match(/^\s*(\d+)\.\s*(.*)$/)).filter(Boolean).map(m => ({id:Number(m[1]), q:m[2].trim()}));
@@ -680,7 +680,9 @@ function classifyTopic(id, q){
 
 const items = questions.map(x => ({...x, type: classifyType(x.id), topic: classifyTopic(x.id, x.q)})).sort((a,b) => a.id-b.id);
 const byId = new Map(items.map(x => [x.id,x]));
-let marks = {}; let storageOK = true; try { marks = JSON.parse(localStorage.getItem('os-final-drill-marks') || '{}'); } catch(e) { storageOK = false; }
+let marks = {}; let seen = {}; let storageOK = true;
+try { marks = JSON.parse(localStorage.getItem('os-final-drill-marks') || '{}'); } catch(e) { storageOK = false; }
+try { seen = JSON.parse(localStorage.getItem('os-final-drill-seen') || '{}'); } catch(e) {}
 let order = items.map(x => x.id), index = 0, mode = 'flash';
 let mockMode = false, mockParts = new Map(), timerSec = 6000, timerId = null, timerPaused = false;
 
@@ -719,13 +721,32 @@ function startMock(){
 }
 
 function saveMarks(){ try { localStorage.setItem('os-final-drill-marks',JSON.stringify(marks)); } catch(e) { storageOK=false; $('notice').textContent='Marks are temporary in this browser.'; } }
-function stats(){ const vals=items.map(x=>marks[x.id]); $('knownCount').textContent=vals.filter(v=>v==='known').length; $('reviewCount').textContent=vals.filter(v=>v==='review').length; $('unmarkedCount').textContent=vals.filter(v=>!v).length; }
+function saveSeen(){ try { localStorage.setItem('os-final-drill-seen',JSON.stringify(seen)); } catch(e) {} }
+function stats(){
+  const vals=items.map(x=>marks[x.id]);
+  const seenTotal = items.filter(x => seen[x.id]).length;
+  $('knownCount').textContent=vals.filter(v=>v==='known').length;
+  $('reviewCount').textContent=vals.filter(v=>v==='review').length;
+  $('seenCount').textContent=seenTotal;
+  $('unmarkedCount').textContent=vals.filter(v=>!v).length;
+}
 function matchesFilters(x){
   const f=$('filter').value, tf=$('typeFilter').value, tp=$('topicFilter').value;
-  const okMark = f==='all' || (f==='unmarked' ? !marks[x.id] : marks[x.id]===f);
+  const okMark = f==='all' || (f==='seen' ? !!seen[x.id] : f==='unmarked' ? !marks[x.id] : marks[x.id]===f);
   const okType = tf==='all' || x.type===tf;
   const okTopic = tp==='all' || x.topic===tp;
   return okMark && okType && okTopic;
+}
+function testSeen(){
+  if(mockMode) exitMock();
+  const seenIds = items.filter(x => seen[x.id] && ($('typeFilter').value==='all' || x.type===$('typeFilter').value) && ($('topicFilter').value==='all' || x.topic===$('topicFilter').value)).map(x => x.id);
+  if(!seenIds.length){ $('notice').textContent='No seen questions in this filter yet.'; return; }
+  $('filter').value = 'seen';
+  mode = 'flash';
+  order = shuffleArr(seenIds);
+  index = 0;
+  $('notice').textContent = 'Testing ' + order.length + ' seen question(s) — shuffled!';
+  render();
 }
 function build(){
   if(mockMode){ exitMock(); return; }
@@ -735,13 +756,16 @@ function build(){
 function render(){
   document.querySelector('.question').scrollTop=0;
   const id=order[index], item=byId.get(id);
-  $('answer').hidden=true; $('grade').hidden=true; $('reveal').hidden=false; $('attempt').value='';
+  const isRead = mode==='read';
+  if(isRead && item && !seen[id]){ seen[id]=1; saveSeen(); }
+  $('answer').hidden=!isRead; $('grade').hidden=true; $('reveal').hidden=isRead; $('readActions').hidden=!isRead; $('attempt').value='';
   $('quizInput').hidden=mode!=='quiz';
-  $('flash').classList.toggle('active',mode==='flash'); $('quiz').classList.toggle('active',mode==='quiz');
-  $('flash').setAttribute('aria-pressed',mode==='flash'); $('quiz').setAttribute('aria-pressed',mode==='quiz');
+  $('read').classList.toggle('active',isRead); $('flash').classList.toggle('active',mode==='flash'); $('quiz').classList.toggle('active',mode==='quiz');
+  $('read').setAttribute('aria-pressed',isRead); $('flash').setAttribute('aria-pressed',mode==='flash'); $('quiz').setAttribute('aria-pressed',mode==='quiz');
   $('prev').disabled=$('next').disabled=$('reveal').disabled=!item;
   if(!item){
     $('qno').textContent='STUDY SET'; $('typeBadge').hidden=true; $('topicBadge').hidden=true; $('partBadge').hidden=true;
+    $('answer').hidden=true; $('readActions').hidden=true; $('reveal').hidden=true;
     $('question').textContent='No questions match these filters.'; $('position').textContent='0 / 0';
     $('quizInput').hidden=true; $('hint').textContent='Adjust your filters to continue.'; stats(); return;
   }
@@ -749,17 +773,24 @@ function render(){
   const tb=$('typeBadge'); tb.hidden=false; tb.textContent=TYPE_LABELS[item.type]; tb.className='badge type-'+item.type;
   const tpb=$('topicBadge'); tpb.hidden=false; tpb.textContent=TOPIC_LABELS[item.topic];
   const pb=$('partBadge'); if(mockMode && mockParts.has(id)){ pb.hidden=false; pb.textContent=mockParts.get(id); } else { pb.hidden=true; }
-  let hint = mode==='quiz' ? 'Compare your response with the model answer, then assess yourself.' : 'Think it through, then turn the card.';
-  if(item.type==='draw') hint = 'Sketch the diagram/Gantt chart on paper first, then reveal to compare.';
-  else if(item.type==='calc') hint = 'Solve it by hand (no calculator on the final!), then reveal.';
-  else if(item.type==='linux') hint = 'Write the exact Linux command(s), options, paths, and verification step.';
+  let hint = isRead ? 'Read through Q&A. Every card you open is automatically saved as Seen.' : mode==='quiz' ? 'Compare your response with the model answer, then assess yourself.' : 'Think it through, then turn the card.';
+  if(!isRead && item.type==='draw') hint = 'Sketch the diagram/Gantt chart on paper first, then reveal to compare.';
+  else if(!isRead && item.type==='calc') hint = 'Solve it by hand (no calculator on the final!), then reveal.';
+  else if(!isRead && item.type==='linux') hint = 'Write the exact Linux command(s), options, paths, and verification step.';
   $('hint').textContent=hint;
+  if(isRead){
+    const seenInOrder = order.filter(qid => seen[qid]).length;
+    $('seenHint').textContent = 'Seen in this set: ' + seenInOrder + ' / ' + order.length;
+    $('testSeenBtn').textContent = 'Test seen (' + seenInOrder + ')';
+    $('testSeenBtn').disabled = seenInOrder === 0;
+  }
   $('question').textContent=item.q;
-  $('position').textContent=(index+1)+' / '+order.length + (marks[id] ? ' · ' + (marks[id]==='known'?'Got it':'Review again') : '');
+  $('position').textContent=(index+1)+' / '+order.length + (marks[id] ? ' · ' + (marks[id]==='known'?'Got it':'Review again') : (isRead ? ' · Seen' : ''));
   $('answerText').textContent=answers.get(id) || 'No model answer available yet.';
   stats();
 }
-$('flash').onclick=()=>{mode='flash';render()}; $('quiz').onclick=()=>{mode='quiz';render()};
+$('read').onclick=()=>{mode='read';render()}; $('flash').onclick=()=>{mode='flash';render()}; $('quiz').onclick=()=>{mode='quiz';render()};
+$('testSeenBtn').onclick=testSeen;
 $('reveal').onclick=()=>{ $('answer').hidden=false; $('grade').hidden=false; $('reveal').hidden=true; const p=document.querySelector('.question'), a=$('answer'), g=$('grade'); const need=g.getBoundingClientRect().bottom-p.getBoundingClientRect().bottom+16, max=a.getBoundingClientRect().top-p.getBoundingClientRect().top; p.scrollTop+=Math.max(0,Math.min(need,max)); };
 function mark(value){
   if(!order.length)return;
@@ -779,7 +810,7 @@ $('exitExam').onclick=exitMock;
 $('pauseTimer').onclick=()=>{ timerPaused=!timerPaused; $('pauseTimer').textContent=timerPaused?'Resume':'Pause'; };
 $('go').onclick=()=>{ const n=Number($('jump').value), found=order.indexOf(n); if(found<0){$('notice').textContent='Question not in this set. Reset filters to find it.';return} index=found; $('notice').textContent=''; render(); };
 $('jump').onkeydown=e=>{if(e.key==='Enter') $('go').click()};
-$('reset').onclick=()=>{if(confirm('Reset all your study marks?')){marks={};saveMarks();build()}};
+$('reset').onclick=()=>{if(confirm('Reset all your study marks and seen list?')){marks={};seen={};saveMarks();saveSeen();build()}};
 render();
 </script>
 </body>
